@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stars</title>
+</head>
+<body>
+    <canvas id="space"></canvas>
+    <div class="label"><h2>Happy New Year<br><h1>2026</h1></h2></div>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body{
+            background: radial-gradient(circle at center, #020111, #000);
+            overflow: hidden;
+            height: 100vh;
+        }
+        canvas{
+            display: block;
+        }
+        .label{
+            padding-top: 10%;
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            letter-spacing: 5px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        const canvas = document.getElementById("space")
+        const ctx = canvas.getContext("2d")
+        let w,h1
+        let speed = 2
+        const stars = []
+        function resize(){
+            w = canvas.width = window.innerWidth
+            h = canvas.height = window.innerHeight
+        }
+        window.addEventListener("resize", resize)
+        resize()
+        for(let i=0; i<500; i++){
+            stars.push({
+                x: Math.random() * w - w/2,
+                y: Math.random() * h - h/2,
+                z: Math.random() * w 
+            })
+        }
+        document.addEventListener("mousemove", e => {
+            speed = (e.clientX / w) * 10 + 1;
+        })
+        function animate(){
+            ctx.fillStyle = "rgba(0,0,0,0.4)";
+            ctx.fillRect(0,0,w, h);
+            ctx.fillStyle = "#fff";
+
+            stars.forEach (s => {
+                s.z -= speed;
+                if (s.z <=0) s.z = w;
+                const x = (s.x / s.z) * w + w/2;
+                const y = (s.y / s.z) * h + h/2;
+                const size = (1 - s.z / w) * 3;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate()
+    </script>
+</body>
+</html>
